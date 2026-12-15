@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { usePaletteShortcut } from "@/hooks/use-palette-shortcut";
 import { launchPalette } from "@/config/site";
 import { fromHsl, harmony } from "@/lib/colors";
+import { savePalette } from "@/lib/saved-palette";
 /** Palette editing, undo, locking and keyboard interactions shared by homepage sections. */
 export function usePalettePlayground() {
   const [palette, setPalette] = useState(launchPalette);
@@ -22,8 +23,7 @@ export function usePalettePlayground() {
     setNotice("Fresh colors, fresh possibilities.");
   }, [palette, locked, harmonyMode]);
   usePaletteShortcut(shuffle);
-  const save = () =>
-    localStorage.setItem("kolivra-palette", JSON.stringify(palette));
+  const save = () => savePalette(palette);
   const change = (index: number, color: string) => {
     setHistory((h) => [...h.slice(-19), palette]);
     setPalette(palette.map((c, i) => (i === index ? color : c)));

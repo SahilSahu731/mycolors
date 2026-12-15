@@ -77,6 +77,7 @@ export default function Hero({
           <span {...reveal(240)} className={`${reveal(240).className} block`}>
             For{" "}
             <span className="line-through decoration-[0.07em] opacity-40">boring</span>{" "}
+            <span className="inline-block whitespace-nowrap">
             {"Colors.".split("").map((ch, i) => (
               <span
                 key={i}
@@ -91,6 +92,7 @@ export default function Hero({
                 {ch}
               </span>
             ))}
+            </span>
           </span>
         </h1>
 

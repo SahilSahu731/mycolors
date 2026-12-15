@@ -127,13 +127,13 @@ export function ToolPage({
 }
 
 export function ToolHeading({
-  eyebrow,
   title,
   accent,
   description,
   children,
 }: {
-  eyebrow: string;
+  /** Kept for page bookkeeping; not displayed. */
+  eyebrow?: string;
   title: string;
   accent: string;
   description: string;

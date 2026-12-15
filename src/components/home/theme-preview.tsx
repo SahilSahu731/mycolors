@@ -12,9 +12,6 @@ export default function ThemePreview({
 }) {
   const [previewDark, setPreviewDark] = useState(false);
   const save = onSave;
-  const buttonRatio = contrast(palette[4], ink(palette[4]));
-  const wcag = (ratio: number) =>
-    ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : "Low";
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-soft px-5 pt-5 md:px-7">
       <div className="flex min-h-8 items-center justify-between gap-4 [&>span]:text-[9px] [&>span]:tracking-widest [&>span]:text-muted">

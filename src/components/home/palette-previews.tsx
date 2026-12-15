@@ -620,7 +620,7 @@ export default function PalettePreviews({
         </div>
       </div>
 
-      {/* <div
+      <div
         role="status"
         aria-live="polite"
         className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4"
@@ -630,7 +630,7 @@ export default function PalettePreviews({
             {notice}
           </span>
         )}
-      </div> */}
+      </div>
     </section>
   );
 }

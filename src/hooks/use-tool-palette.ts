@@ -1,36 +1,31 @@
 "use client";
-import { useEffect, useState } from "react";
-import { initialPalette, normalize } from "@/lib/colors";
+import { useState, useSyncExternalStore } from "react";
+import { initialPalette } from "@/lib/colors";
+import {
+  readSavedPalette,
+  savePalette,
+  subscribeToPalette,
+} from "@/lib/saved-palette";
 
 /** Shared color data only: every tool owns its layout and controls. */
 export function useToolPalette() {
-  const [palette, updatePalette] = useState(initialPalette);
-  const [base, setBase] = useState(initialPalette[0]);
-  useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(
-        localStorage.getItem("kolivra-palette") || "null",
-      );
-      if (
-        Array.isArray(saved) &&
-        saved.length === 5 &&
-        saved.every((c) => typeof c === "string" && normalize(c))
-      ) {
-        updatePalette(saved);
-        setBase(saved[0]);
-      }
-    } catch {
-      /* Storage is optional. */
-    }
-  }, []);
+  const saved = useSyncExternalStore(
+    subscribeToPalette,
+    readSavedPalette,
+    () => null,
+  );
+  const palette = saved ?? initialPalette;
+  // A base picked by hand wins until the palette itself changes.
+  const [picked, setPicked] = useState<{ base: string; from: string[] } | null>(
+    null,
+  );
+  const base = picked && picked.from === palette ? picked.base : palette[0];
+  function setBase(color: string) {
+    setPicked({ base: color, from: palette });
+  }
   function setPalette(colors: string[]) {
-    updatePalette(colors);
-    setBase(colors[0]);
-    try {
-      localStorage.setItem("kolivra-palette", JSON.stringify(colors));
-    } catch {
-      /* Keep working without storage. */
-    }
+    setPicked(null);
+    savePalette(colors);
   }
   return { palette, setPalette, base, setBase };
 }
