@@ -33,6 +33,14 @@ export const toolsList = [
     tag: "",
   },
   {
+    slug: "shade-scale",
+    name: "Shade Scale",
+    category: "Create",
+    description: "One brand color. A full 50–950 scale.",
+    icon: "scale",
+    tag: "New",
+  },
+  {
     slug: "gradient-lab",
     name: "Gradient Lab",
     category: "Create",

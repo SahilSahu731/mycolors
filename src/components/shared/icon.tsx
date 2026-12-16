@@ -100,6 +100,22 @@ export function Icon({
         <path d="M12 3v6m0 6v6M3 12h6m6 0h6" />
       </>
     ),
+    scale: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="M7 4v16M11 4v16M15 4v16" />
+      </>
+    ),
+    heart: (
+      <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+    ),
+    share: (
+      <>
+        <path d="M12 15V3m0 0L7 8m5-5 5 5" />
+        <path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+      </>
+    ),
+    trash: <path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13" />,
     close: <path d="m6 6 12 12M6 18 18 6" />,
     copy: (
       <>

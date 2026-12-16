@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header, Footer } from "@/components/ui";
+import { siteUrl } from "@/config/site-url";
 import "./globals.css";
 const inter = localFont({
   src: [
@@ -23,6 +24,7 @@ export const viewport: Viewport = {
   ],
 };
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   applicationName: "myColors",
   title: {
     default: "myColors — Life’s too short for boring colors.",

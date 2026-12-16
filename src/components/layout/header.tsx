@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shared/icon";
 import { BrandMark } from "@/components/shared/brand-mark";
+import { toolsList } from "@/config/tools";
 
-const TOOL_COUNT = 12;
+const TOOL_COUNT = toolsList.length;
 const DEFAULT_DOTS = ["#ff795b", "#f6c85f", "#d7e7a9", "#9aaaf0", "#7963cf"];
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -164,21 +165,20 @@ export function Header() {
 
   const links = [
     {
-      href: "/#tools",
+      href: "/tools",
       label: "Tools",
       active:
         pathname === "/tools" ||
         (pathname.startsWith("/tools/") &&
           ![
-            "/tools/palette-studio",
             "/tools/daily-color",
             "/tools/theme-studio",
           ].includes(pathname)),
     },
     {
-      href: "/tools/palette-studio",
+      href: "/palettes",
       label: "Palettes",
-      active: pathname === "/tools/palette-studio",
+      active: pathname === "/palettes",
     },
     {
       href: "/tools/daily-color",

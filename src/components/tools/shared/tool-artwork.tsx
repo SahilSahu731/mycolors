@@ -1,3 +1,5 @@
+import { shadeScale } from "@/lib/colors";
+
 type ArtProps = { slug: string; colors: string[] };
 
 export default function ToolArtwork({ slug, colors: c }: ArtProps) {
@@ -168,6 +170,23 @@ export default function ToolArtwork({ slug, colors: c }: ArtProps) {
               />
             </g>
           ))}
+        </>
+      )}
+
+      {slug === "shade-scale" && (
+        <>
+          {shadeScale(/^#[0-9a-f]{6}$/i.test(d) ? d : "#9aaaf0").slice(1, 10).map(({ color }, i) => (
+            <rect
+              key={i}
+              x={34 + i * 31}
+              y={44 + Math.abs(i - 4) * 6}
+              width="26"
+              height={104 - Math.abs(i - 4) * 12}
+              rx="10"
+              fill={color}
+            />
+          ))}
+          <circle cx="170" cy="164" r="6" fill={d} />
         </>
       )}
 
